@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقعي التعليمي</title>
+  <meta name="description" content="موقع تعليمي بسيط — دروس، ألعاب وتمارين تفاعلية" />
+
+  <style>
+    :root{
+      --bg:#f7fbfc; --card:#fff; --accent:#0b7285; --muted:#28545a;
+      --glass: rgba(11,114,133,0.06);
+      font-family: system-ui, "Segoe UI", Arial, "Noto Naskh Arabic", sans-serif;
+    }
+    html,body{height:100%; margin:0; background:var(--bg); color:var(--muted);}
+    header{background:linear-gradient(90deg,var(--accent),#055a66); color:#fff; padding:22px 16px; box-shadow:0 6px 18px rgba(2,48,50,0.08);}
+    .container{max-width:980px; margin:18px auto; padding:0 16px;}
+    .brand{display:flex; gap:14px; align-items:center;}
+    .logo{width:56px;height:56px;border-radius:12px;background:#fff;color:var(--accent);display:grid;place-items:center;font-weight:700;}
+    nav{margin-top:10px;}
+    nav a{color:rgba(255,255,255,0.95); text-decoration:none; margin-left:16px; font-weight:600;}
+    main{display:grid; grid-template-columns: 1fr; gap:16px; margin-top:18px;}
+    .hero{background:var(--card); padding:18px; border-radius:12px; box-shadow:0 8px 24px var(--glass);}
+    h1{margin:0 0 10px 0; font-size:1.6rem;}
+    p.lead{margin:0;color:var(--muted); opacity:0.9;}
+
+    .grid{display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:14px;}
+    .card{background:var(--card); padding:14px; border-radius:12px; box-shadow:0 8px 18px rgba(2,48,50,0.04);}
+    .card h3{margin:0 0 8px 0;}
+    .actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+    .btn{background:var(--accent); color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; text-decoration:none;}
+    .btn.secondary{background:#eef9f9; color:var(--accent); border:1px solid rgba(11,114,133,0.12);}
+
+    footer{margin-top:26px;padding:18px 0; text-align:center; color:#567; font-size:0.95rem;}
+    .small{font-size:0.95rem;color:#466;}
+
+    /* simple responsive */
+    @media (min-width:900px){
+      main{grid-template-columns: 2fr 1fr;}
+    }
+
+    /* numbers arabic style for any dynamic numbers */
+    .arabic-num{font-variant-numeric: tabular-nums; font-family: "Noto Naskh Arabic", sans-serif;}
+    /* utilities */
+    .muted{color:#556;}
+    /* contact form */
+    label{display:block;margin-top:8px;font-size:0.95rem;}
+    input[type="text"], input[type="email"], textarea{
+      width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #e6eef0; box-sizing:border-box;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">
+      <div class="logo">م</div>
+      <div>
+        <div style="font-weight:800">موقعي التعليمي</div>
+        <div style="font-size:0.9rem; opacity:0.9">دروس، ألعاب وتمارين تفاعلية</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#lessons">الدروس والألعاب</a>
+      <a href="#about">عنّي</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <main>
+    <!-- left (main) -->
+    <section>
+      <div id="home" class="hero card">
+        <h1>مرحبًا بك!</h1>
+        <p class="lead">هذا موقع تعليمي بسيط يمكنك تخصيصه لعرض الدروس والألعاب والتمارين. يمكنك رفع ملفات الألعاب (HTML) وربطها هنا ليتعامل الطلاب مع المحتوى مباشرة.</p>
+        <div class="actions" style="margin-top:12px">
+          <a class="btn" href="#lessons">ابدأ التمرين</a>
+          <a class="btn secondary" href="#" onclick="downloadSample()">حمل نسخة جاهزة</a>
+        </div>
+      </div>
+
+      <section id="lessons" style="margin-top:12px;">
+        <h2 class="small">الدروس والألعاب</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>لعبة الضرب السريع</h3>
+            <p class="muted">اختبار سرعة للعمليات — يمكن ربط ملف اللعبة هنا.</p>
+            <div class="actions">
+              <a class="btn" href="#" onclick="openGame('fast-multiplication.html')">افتح</a>
+              <a class="btn secondary" href="#" onclick="editPlaceholder()">تعديل</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>اختبار العمليات</h3>
+            <p class="muted">اختبار عشوائي للعمليات الأربع.</p>
+            <div class="actions">
+              <a class="btn" href="#" onclick="openGame('math-speed-test.html')">افتح</a>
+              <a class="btn secondary" href="#" onclick="editPlaceholder()">تعديل</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>ترتيب الأعداد</h3>
+            <p class="muted">لعبة ترتيب أعداد عشرية — مناسبة للتدريب على المقارنة.</p>
+            <div class="actions">
+              <a class="btn" href="#" onclick="openGame('sort-decimals.html')">افتح</a>
+              <a class="btn secondary" href="#" onclick="editPlaceholder()">تعديل</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>مساحة للشيء القادم</h3>
+            <p class="muted">أضف ما تريد: اختبارات، فيديوهات، عروض تقديمية.</p>
+            <div class="actions">
+              <a class="btn" href="#" onclick="editPlaceholder()">أضف محتوى</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" style="margin-top:16px;">
+        <h2 class="small">معرض</h2>
+        <div class="grid">
+          <div class="card"><img src="https://via.placeholder.com/400x200?text=صورة+1" alt="" style="width:100%;border-radius:8px"></div>
+          <div class="card"><img src="https://via.placeholder.com/400x200?text=صورة+2" alt="" style="width:100%;border-radius:8px"></div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- right (sidebar) -->
+    <aside>
+      <div class="card">
+        <h3 id="about">عنّي</h3>
+        <p class="muted">مرحبًا، أنا مدرس/مطور. أستخدم هذا الموقع لتجميع التمارين والمواد للطلاب.</p>
+        <p style="margin-top:8px"><strong>تفاصيل تواصل:</strong><br>البريد: <a href="mailto:you@example.com">you@example.com</a></p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>روابط سريعة</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <a class="btn secondary" href="#" onclick="openGame('fast-multiplication.html')">لعبة الضرب</a>
+          <a class="btn secondary" href="#" onclick="openGame('math-speed-test.html')">اختبار العمليات</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 id="contact">تواصل</h3>
+        <form onsubmit="sendContact(event)">
+          <label>الاسم</label>
+          <input type="text" id="contactName" required>
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="contactEmail" required>
+          <label>الرسالة</label>
+          <textarea id="contactMsg" rows="4" required></textarea>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button class="btn" type="submit">أرسل</button>
+            <button class="btn secondary" type="button" onclick="clearContact()">مسح</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    © <span id="year"></span> — تصميم بسيط للموقع التعليمي. يمكنك تعديل المحتوى والروابط كما تريد.
+  </footer>
+</div>
+
+<script>
+  // تهيئة سنة الفوتر
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // دوال بسيطة لفتح ملفات الألعاب (تحتاج رفعها بجانب index.html)
+  function openGame(file) {
+    // إذا لم تكن الملفات موجودة، نعرض رسالة
+    fetch(file, {method: 'HEAD'}).then(res=>{
+      if (res.ok) {
+        window.open(file, '_blank');
+      } else {
+        alert('الملف غير موجود في المستودع. ارفع الملف باسم: ' + file);
+      }
+    }).catch(()=>{
+      alert('الملف غير موجود محليًا أو لم يتم رفعه بعد. ارفع ملف ' + file + ' ثم حاول مرة أخرى.');
+    });
+  }
+
+  function editPlaceholder(){
+    alert('تعديل سريع: افتح الملف index.html وعدِّل محتوى البطاقات أو ضع ملفات الألعاب في نفس المجلد.');
+  }
+
+  // تحميل عينة جاهزة (يجمع الألعاب في ملف مضغوط) — هنا مجرد محاكاة تحميل نصي
+  function downloadSample(){
+    const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'site-sample.html'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // نموذج تواصل عبر mailto
+  function sendContact(e){
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const msg = document.getElementById('contactMsg').value.trim();
+    const subject = encodeURIComponent('رسالة من ' + name);
+    const body = encodeURIComponent('البريد: ' + email + '\n\n' + msg);
+    window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+  }
+  function clearContact(){
+    document.getElementById('contactName').value='';
+    document.getElementById('contactEmail').value='';
+    document.getElementById('contactMsg').value='';
+  }
+</script>
+
+</body>
+</html>
